@@ -1,4 +1,4 @@
-# Project Handoff Summary: Firewall State-Fabrication Research Lab (GNS3)
+# Project: Firewall State-Fabrication Research Lab (GNS3)
 
 **Command reference:** exact `ip addr`/`ip route` commands, pfSense config, verification commands, attack commands, and the `config.xml` edit procedure for both IPv4 and IPv6 now live in **`set-up.md`**, organized per-protocol. This file holds the research narrative, architectural decisions, and the hard-won lessons/gotchas — read both together when rebuilding or extending the lab.
 
@@ -328,11 +328,25 @@ with ingress filtering sitting closer to the attacker could.
   the highest value seen; also randomizes TCP timestamps) — but it is *not*
   part of pfSense's default auto-generated ruleset, only a manually-added
   advanced option. Confirmed via successful attack above that it's inactive in
-  this build. **Good candidate for a third comparison variant**: add a custom
-  `scrub ... reassemble tcp` rule and re-run the attack (both protocols) to
-  demonstrate the documented mitigation actually works — pairs well with the
-  planned NAT-on/NAT-off comparison. Not yet attempted.
+  this build. We added a custom
+  `scrub ... reassemble tcp` rule and re-ran the attack (ipv6) to
+  and showed the mitigation does not work. See the scrub experiment in set-up.md for details.
+
+## NAT experiment (IPv4) — COMPLETED, attack succeeds via brute force
+Outbound NAT does not prevent state fabrication. Enabled Manual outbound NAT
+(Automatic mode would not have covered ClientLAN, since its route was only
+ever added at the kernel level via shell `route add`, never saved into
+pfSense's own config that Automatic NAT reads). With NAT on, pfSense
+rewrites both AttackerA's source IP and source port on the way to WAN, so
+AttackerB has to target pfSense's WAN address instead of the real Client IP,
+and has to find the NAT-assigned source port rather than knowing it in
+advance. Confirmed via `pfctl -st` and a measured send rate from AttackerB
+(~1411 pps) that the full port range (1024-65535) can be swept in ~46s,
+well inside pf's 120s `SYN_SENT` timeout - so a single blind sweep per
+attempt is sufficient. Built `sweep_nat_port.py` to do this without any
+privileged read of the firewall's state table, and the attack still reached
+`ESTABLISHED:ESTABLISHED`. See the NAT experiment in set-up.md for the full
+command sequence and config.xml edit.
 
 ## Not yet done
-- `reassemble tcp` scrub-rule mitigation comparison (both protocols).
-- Testing with NAT enabled and brute forcing the random port
+- (none currently - IPv4, IPv6, scrub mitigation, and NAT experiments are all complete)
