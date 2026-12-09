@@ -43,8 +43,8 @@ inline), the counterpart to pfSense's `scrub reassemble tcp`.
 
 ## Topology — BUILT, VERIFIED, ATTACK + DEFENSE CONFIRMED (IPv4 and IPv6)
 ```
-                 AttackerC                                 AttackerS
-                    |                                          |
+            AttackerC                 AttackerS
+                |                         |
    Client ---- R1 ----(FW: nftables)---- R2 ---- Server
    (eth0)   (router)   (firewall)      (router)  (eth1)
 ```

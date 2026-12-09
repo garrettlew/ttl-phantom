@@ -1,0 +1,200 @@
+Writing results to /home/gns3/phantom-results/20261202-202027
+
+[001] syn ac v4 ttl2
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[002] syn ac v4 ttl3
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[003] syn ac v4 ttl4
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[004] syn as v4 ttl2
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[005] syn as v4 ttl3
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=3, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[006] syn as v4 ttl4
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=4, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[007] syn both v4 ttl2
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[008] syn both v4 ttl3
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=3, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[009] syn both v4 ttl4
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=4, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[010] syn ac v6 ttl2
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[011] syn ac v6 ttl3
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[012] syn ac v6 ttl4
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[013] syn as v6 ttl2
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[014] syn as v6 ttl3
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=3, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[015] syn as v6 ttl4
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=4, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[016] syn both v6 ttl2
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[017] syn both v6 ttl3
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=3, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[018] syn both v6 ttl4
+    # From Ac, SYN packet testing phantom-open (FW tracks a new connection the Server never sees); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, SYN packet testing phantom-open (FW tracks a new connection the Client never sees); TTL=4, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[019] rst ac v4 ttl2
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[020] rst ac v4 ttl3
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[021] rst ac v4 ttl4
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[022] rst as v4 ttl2
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[023] rst as v4 ttl3
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[024] rst as v4 ttl4
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[025] rst both v4 ttl2
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[026] rst both v4 ttl3
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[027] rst both v4 ttl4
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[028] rst ac v6 ttl2
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[029] rst ac v6 ttl3
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[030] rst ac v6 ttl4
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[031] rst as v6 ttl2
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[032] rst as v6 ttl3
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[033] rst as v6 ttl4
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[034] rst both v6 ttl2
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[035] rst both v6 ttl3
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[036] rst both v6 ttl4
+    # From Ac, RST packet testing phantom-close (tears down FW state; the Server keeps the connection); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, RST packet testing phantom-close (tears down FW state; the Client keeps the connection); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[037] data ac v4 ttl2
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[038] data ac v4 ttl3
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[039] data ac v4 ttl4
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[040] data as v4 ttl2
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[041] data as v4 ttl3
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[042] data as v4 ttl4
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[043] data both v4 ttl2
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[044] data both v4 ttl3
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[045] data both v4 ttl4
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[046] data ac v6 ttl2
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+[047] data ac v6 ttl3
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+[048] data ac v6 ttl4
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+[049] data as v6 ttl2
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[050] data as v6 ttl3
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[051] data as v6 ttl4
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
+[052] data both v6 ttl2
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=2, dies at R2.
+        Ac: passed_fw=False reached=False -> stopped-at-FW
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=2, dies at R1.
+        As: passed_fw=False reached=False -> stopped-at-FW
+[053] data both v6 ttl3
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=3, dies at R2.
+        Ac: passed_fw=True reached=False -> DESYNC
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=3, dies at R1.
+        As: passed_fw=True reached=False -> DESYNC
+[054] data both v6 ttl4
+    # From Ac, DATA packet testing insertion (FW/IDS accepts a payload the Server never receives); TTL=4, dies at R2.
+        Ac: passed_fw=True reached=True -> reached
+    # From As, DATA packet testing insertion (FW/IDS accepts a payload the Client never receives); TTL=4, dies at R1.
+        As: passed_fw=True reached=True -> reached
