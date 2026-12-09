@@ -3,7 +3,7 @@
 Status: **IPv4 attack confirmed working** (ESTABLISHED:ESTABLISHED at TTL=3, TIME_WAIT:TIME_WAIT at TTL=64). **IPv6 attack confirmed working** (same pattern, HLIM=3 vs HLIM=64). Full topology/background/research write-up lives in `Claude.md` — this file is the command reference for rebuilding node state after a restart and for re-running the experiments.
 
 ---
-
+![pfsense-lab-topology](images/pfsense-lab-topology.jpg)
 ## Addressing plan
 
 ### IPv4

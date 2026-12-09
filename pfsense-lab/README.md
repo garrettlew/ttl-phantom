@@ -129,6 +129,7 @@ image > type `lab-toolbox`.
 - **Primary: pfSense CE** (IPv4 and IPv6 both confirmed working, see below) — most community documentation, free/no signup.
 
 ## Full experiment topology — **BUILT, VERIFIED, AND ATTACK CONFIRMED WORKING (IPv4 AND IPv6)**
+![pfsense-lab-topology](images/pfsense-lab-topology.jpg)
 ```
 [Client]---+
            |--(SwitchA)--[RouterA]---(link)---[pfSense LAN]
