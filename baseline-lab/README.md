@@ -95,29 +95,40 @@ established** (`..._established=432000`, observed as a live `ESTABLISHED` entry 
 countdown). The phantom lives as long as the firewall's idle timeout for whatever state it is in,
 and an attacker can refresh it to extend that.
 
-### Suricata inline defense — see `results/suricata/RESULTS.md`
+### Suricata inline IPS — two tests (see `results/suricata/RESULTS.md`)
 Suricata 8.0.3 run inline (IPS) in the FW node's network namespace via `nsenter` + NFQUEUE
-(`nft ... queue flags bypass to 0`). Plain nftables forwards the short-TTL data-insertion blindly
-(it tracks connection *state*, not packet TTL or content); an inline IDS catches it. Rules in
-`defense/phantom.rules`. Be precise about *why* it drops — three distinct things:
+(`nft ... queue flags bypass to 0`). Plain nftables forwards the short-TTL data-insertion blindly — it
+only tracks connection *state* via conntrack and never looks at the packet's TTL or payload bytes — so an
+inline inspector is needed. We ran **two separate rules** through Suricata to show two different things.
+Rules in `defense/phantom.rules`.
 
-- **TTL-floor rule (the real defense, keys on the attack mechanism):**
-  `drop ip any any -> any any (ttl:<4; sid:1000003;)` — i.e. TTL ≤ 3 (Suricata has no `<=`). The server
-  is 2 hops past the FW; the crafted TTL=3 desync packet arrives at the FW at TTL **2** (< 4 → dropped),
-  while legit client traffic arrives at **~63** (not < 4 → passes). Run alone, this rule drops the attack
-  (`fast.log` sid 1000003) and legit HTTP still returns **200** — no payload knowledge needed. This is
-  the honest, non-circular result (the Linux analog of pf `scrub reassemble tcp`'s TTL floor).
-- **Content signature (illustrative, circular):** `content:"PHANTOM-INSERT"` also drops it, which
-  shows an inline IDS inspects payload content that nftables ignores — but we planted the marker and
-  matched it, so it is not the headline defense.
-- **Insertion/evasion (alert mode, the reassembly-relevant piece):** Suricata reassembles/alerts on
-  the inserted segment while the server never receives it -> the IDS view diverges from reality
-  (Ptacek & Newsham 1998 insertion).
+**Test 1 — Content / keyword rule** (`content:"PHANTOM-INSERT"`, sid 1000001)
+- **What it tests:** whether an inline IPS can inspect packet **payload content** and drop on it — a
+  capability the stateful nftables firewall does **not** have (nftables never looks at the bytes).
+- **Result:** Suricata drops the inserted segment (`fast.log` sid 1000001); legit HTTP still returns **200**.
+- **Reading:** a **capability demonstration**, and intentionally a bit **circular** — we planted the
+  `PHANTOM-INSERT` marker ourselves and then matched it. So it proves the IPS can see and act on payload,
+  but it is **not** the real defense. (In the real world the content rule would carry a signature of
+  actual malicious content.)
 
-**Takeaway:** nftables is blind to the data-insertion (state only). An inline IDS defends by dropping
-packets whose TTL is too low to legitimately reach the server (TTL-floor), and is itself desyncable by
-the insertion in alert mode. The reassembly angle matters for the *insertion/evasion*; the *drop*
-defense keys on the TTL anomaly, not on reassembly.
+**Test 2 — TTL-limit rule** (`ttl:<4`, i.e. **TTL ≤ 3**, sid 1000003)
+- **What it tests:** the real, principled defense — drop the short-TTL desync packet on its **actual
+  anomaly**: a TTL too low to ever reach the server. **No payload knowledge needed.**
+- **Why that threshold:** the server is 2 hops past the FW, so the crafted TTL=3 desync packet arrives at
+  the FW at **TTL 2** (< 4 → dropped), while legit client traffic arrives at **TTL 63** (not < 4 → passes).
+- **Result:** run **alone**, this rule drops the attack (`ttl-defense-fast.log` sid 1000003), sweep
+  `passed_fw=False`; legit HTTP still returns **200**.
+- **Reading:** the **real, non-circular defense** — it keys on the attack's mechanism, not a planted
+  marker. The Linux analog of pfSense/pf `scrub`'s TTL normalization.
+
+**Note on reassembly:** TCP stream **reassembly** is relevant to a *separate* result — the
+insertion/evasion in **alert** mode (`defense/phantom-ids-evasion.sh`), where Suricata reassembled and
+saw the inserted segment **3×** while the server never received it (`reached=False`) = the classic
+Ptacek–Newsham (1998) insertion. Reassembly is **not** what drives the Test-1 drop.
+
+**Takeaway:** nftables is blind to the data-insertion (state only). **Test 1** shows an inline IPS *can*
+inspect content; **Test 2** is the defense that matters — dropping packets whose TTL is too low to reach
+the server.
 
 ## How to run
 1. Build the image + topology, then apply addressing and the firewall: see `set-up.md`.

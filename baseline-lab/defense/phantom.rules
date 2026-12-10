@@ -1,0 +1,29 @@
+# Suricata rules for the baseline-lab inline-IDS defense experiment.
+# The data-insertion attack (phantom-sweep.py --variants data) injects a short-TTL
+# TCP segment that plain nftables forwards blindly (nftables tracks connection state,
+# not packet content or TTL plausibility). An inline Suricata catches it two ways:
+
+# --- PRIMARY DEFENSE: TTL floor (keys on the attack's actual mechanism) -----------
+# The server is 2 routed hops past the FW, so a packet arriving at the FW needs TTL>=3
+# to reach it. Legit client traffic arrives at the FW at ~TTL 63 (client TTL 64 minus
+# one hop at R1). The crafted TTL=3 desync packet arrives at the FW at TTL=2. So any
+# packet seen here with an implausibly low TTL cannot legitimately reach the server and
+# is dropped. This is the honest, non-circular defense (analog of pf 'scrub reassemble
+# tcp' enforcing a TTL floor) -- it does NOT need to know the payload.
+# Suricata has no "<="; TTL <= 3 is written ttl:<4. The crafted desync packet arrives at the FW at
+# TTL 2 (< 4 -> dropped); legit client traffic arrives at ~TTL 63 (not < 4 -> passes).
+# Confirmed: this rule ALONE drops the attack (fast.log sid 1000003), legit HTTP still returns 200.
+drop ip any any -> any any (msg:"short-TTL desync packet dropped (ttl<=3 at FW)"; ttl:<4; sid:1000003; rev:2;)
+
+# --- SECONDARY / illustrative: content signature on the inserted marker -----------
+# This matched the sweep's "PHANTOM-INSERT" payload. It proves an inline IDS inspects
+# payload content that stateful nftables ignores, but it is circular (we planted the
+# marker and matched it), so the TTL-floor rule above is the real defense result.
+drop tcp any any -> any 80 (msg:"PHANTOM-INSERT content match"; content:"PHANTOM-INSERT"; sid:1000001; rev:1;)
+
+# --- INSERTION / EVASION demo (alert-only) ---------------------------------------
+# Used by defense/phantom-ids-evasion.sh. In ALERT mode Suricata ACCEPTS the packet
+# (it still dies at R2), so we can show the IDS reassembled/saw content the server
+# never received -- the classic Ptacek & Newsham (1998) insertion. Swap this in for
+# the drop rules above when running the evasion demo.
+#alert tcp any any -> any 80 (msg:"PHANTOM-INSERT reassembled by IDS"; content:"PHANTOM-INSERT"; sid:1000002; rev:1;)
