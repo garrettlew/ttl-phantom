@@ -1,0 +1,3 @@
+12/09/2026-23:47:06.184482  [Drop] [**] [1:1000003:2] short-TTL desync packet dropped (ttl<=3 at FW) [**] [Classification: (null)] [Priority: 3] {TCP} 10.0.1.1:41001 -> 10.0.4.2:80
+12/09/2026-23:47:06.435484  [Drop] [**] [1:1000003:2] short-TTL desync packet dropped (ttl<=3 at FW) [**] [Classification: (null)] [Priority: 3] {TCP} 10.0.1.1:41001 -> 10.0.4.2:80
+12/09/2026-23:47:06.686541  [Drop] [**] [1:1000003:2] short-TTL desync packet dropped (ttl<=3 at FW) [**] [Classification: (null)] [Priority: 3] {TCP} 10.0.1.1:41001 -> 10.0.4.2:80
